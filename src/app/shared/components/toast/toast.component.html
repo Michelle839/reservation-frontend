@@ -1,0 +1,19 @@
+@if (toast.isVisible()) {
+  <div
+    class="toast"
+    [class.toast-error]="toast.type() === 'error'"
+    [class.toast-success]="toast.type() === 'success'"
+    role="alert"
+    aria-live="assertive"
+  >
+    <p class="toast-message">{{ toast.message() }}</p>
+    <button
+      type="button"
+      class="toast-close"
+      (click)="toast.hide()"
+      aria-label="Close notification"
+    >
+      ×
+    </button>
+  </div>
+}

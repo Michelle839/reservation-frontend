@@ -59,3 +59,36 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Design services around a single responsibility
 - Use the `providedIn: 'root'` option for singleton services
 - Use the `inject()` function instead of constructor injection
+
+## Package structure
+
+Use the following folder layout to keep elements organized by type and responsibility:
+
+```
+src/app/
+  core/                    # Singleton services, guards, interceptors (app-wide)
+    guards/
+    interceptors/
+    services/
+  shared/                  # Reusable UI and utilities (no business logic)
+    components/
+    directives/
+    pipes/
+  features/                # Feature areas (lazy-loaded when possible)
+    <feature-name>/
+      components/
+      services/            # Feature-specific services only
+      <feature-name>.routes.ts
+  layout/                  # Shell: header, footer, sidebar, main wrapper
+    components/
+  models/                  # Shared interfaces, types, DTOs
+```
+
+### Rules
+
+- Put app-wide singletons (auth, config, HTTP interceptors, guards) under `core/`.
+- Put reusable UI (buttons, inputs, pipes, directives) under `shared/`.
+- Put feature-specific code under `features/<feature-name>/`; one folder per feature.
+- Put shell/layout components (header, footer, nav) under `layout/`.
+- Put shared interfaces, types, and DTOs in `models/`; avoid duplicating them inside features.
+- Prefer importing from `core/`, `shared/`, and `models/`; features must not depend on other features.

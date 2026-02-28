@@ -1,0 +1,68 @@
+<div class="page-header">
+  <h1>Mis Reservas</h1>
+  <a routerLink="/reservations/new" class="new-reservation-link">+ Nueva Reserva</a>
+</div>
+
+@if (reservas$ | async; as reservas) {
+  <div class="table-wrapper">
+    <table class="reservation-table" role="table" aria-label="Listado de reservas">
+      <thead>
+        <tr>
+          <th scope="col">Cliente</th>
+          <th scope="col">Fecha</th>
+          <th scope="col">Hora</th>
+          <th scope="col">Servicio</th>
+          <th scope="col">Estado</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (reserva of reservas; track reserva.id) {
+          <tr>
+            <td>{{ reserva.customerName }}</td>
+            <td>{{ reserva.date }}</td>
+            <td>{{ reserva.time }}</td>
+            <td>{{ reserva.service }}</td>
+            <td>
+              <span
+                [ngClass]="{
+                  'status-badge': true,
+                  'status-active': reserva.status === 'ACTIVE',
+                  'status-cancelled': reserva.status === 'CANCELLED',
+                }"
+                [attr.aria-label]="reserva.status === 'ACTIVE' ? 'Activa' : 'Cancelada'"
+              >
+                {{ reserva.status === 'ACTIVE' ? 'Activa' : 'Cancelada' }}
+              </span>
+            </td>
+            <td>
+              @if (reserva.status === 'ACTIVE') {
+                <button
+                  type="button"
+                  class="btn-cancel"
+                  (click)="cancel(reserva)"
+                  [attr.aria-label]="'Cancelar reserva de ' + reserva.customerName"
+                >
+                  Cancelar
+                </button>
+              } @else {
+                <span class="status-label" aria-hidden="true">—</span>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty-message">No hay reservas registradas</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else {
+  <div class="table-wrapper">
+    <div class="loading-message">
+      <div class="loading-spinner"></div>
+      Cargando reservas…
+    </div>
+  </div>
+}

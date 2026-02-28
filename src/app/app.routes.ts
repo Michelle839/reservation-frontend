@@ -1,3 +1,9 @@
 import { Routes } from '@angular/router';
+import { ReservationListComponent } from './reserva/components/reservation-list/reservation-list.component';
+import { ReservationFormComponent } from './reserva/components/reservation-form/reservation-form.component';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: 'reservations', component: ReservationListComponent },
+  { path: 'reservations/new', component: ReservationFormComponent },
+  { path: '', redirectTo: 'reservations', pathMatch: 'full' },
+];

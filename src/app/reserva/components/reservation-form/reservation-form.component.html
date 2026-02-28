@@ -1,0 +1,76 @@
+<div class="form-container">
+  <h1>Nueva Reserva</h1>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="reservation-form">
+    <div class="form-field">
+      <label for="customerName">Nombre del cliente <span aria-hidden="true">*</span></label>
+      <input
+        id="customerName"
+        type="text"
+        formControlName="customerName"
+        autocomplete="name"
+        placeholder="Ej: Juan Pérez"
+        [attr.aria-required]="true"
+        [attr.aria-invalid]="
+          form.controls.customerName.invalid && form.controls.customerName.touched
+        "
+      />
+      @if (form.controls.customerName.invalid && form.controls.customerName.touched) {
+        <span class="error">El nombre es obligatorio.</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="date">Fecha <span aria-hidden="true">*</span></label>
+      <input
+        id="date"
+        type="date"
+        formControlName="date"
+        [attr.aria-required]="true"
+        [attr.aria-invalid]="form.controls.date.invalid && form.controls.date.touched"
+      />
+      @if (form.controls.date.invalid && form.controls.date.touched) {
+        <span class="error">La fecha es obligatoria.</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="time">Hora <span aria-hidden="true">*</span></label>
+      <input
+        id="time"
+        type="time"
+        formControlName="time"
+        [attr.aria-required]="true"
+        [attr.aria-invalid]="form.controls.time.invalid && form.controls.time.touched"
+      />
+      @if (form.controls.time.invalid && form.controls.time.touched) {
+        <span class="error">La hora es obligatoria.</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="service">Servicio <span aria-hidden="true">*</span></label>
+      <select
+        id="service"
+        formControlName="service"
+        [attr.aria-required]="true"
+        [attr.aria-invalid]="form.controls.service.invalid && form.controls.service.touched"
+      >
+        <option value="">Seleccione un servicio</option>
+        @for (s of servicios; track s) {
+          <option [value]="s">{{ s }}</option>
+        }
+      </select>
+      @if (form.controls.service.invalid && form.controls.service.touched) {
+        <span class="error">El servicio es obligatorio.</span>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-submit" [disabled]="submitting()">
+        {{ submitting() ? 'Guardando…' : 'Crear Reserva' }}
+      </button>
+      <a routerLink="/reservations" class="btn-cancel-link">Cancelar</a>
+    </div>
+  </form>
+</div>
